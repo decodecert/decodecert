@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use decodecert, please cite it as below."
+title: "decodecert: paired non-inferiority certification of approximate LLM decoding"
+type: software
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/decodecert/decodecert"
+authors:
+  - name: "The decodecert Authors"

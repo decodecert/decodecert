@@ -1,0 +1,23 @@
+
+decodecert 0.1.0: paired non-inferiority (delta = 0.05 = 5 points, BCa bootstrap, n_boot = 10000 x 5 seeds, one-sided 0.025 per bound, metric = auto)
+  ANCHOR = control: no production anchor exists here, not a degenerate one: transformers serves no fp8 KV cache; the bf16 control is the anchor
+  (no anchor-vs-control gap applies, since there is no anchor arm to have lost anything)
+  NON-INFERIOR <=> LCB > -delta. INFERIOR <=> UCB < -delta. Otherwise UNRESOLVED.
+  CERT MODE: n >= 500 per task, verified provenance, and each arm shown to be what it is labeled (--screen relaxes).
+
+== treatment: SnapKV-prequestion@0.5 ==
+  task                   anc         n  treat anchor control delta(t-a)     LCB     UCB    gap      band   verdict
+  vt_c2h4                control   500  0.560      -   0.678     -0.118  -0.138  -0.098  0.000   IN-BAND   INFERIOR
+    all-correct rate: treatment 0.020, anchor 0.096, control 0.096
+    runs: treatment R=3, anchor R=3, control R=3. Two-stage (item x run) bootstrap. Run-to-run SD of an item's score: treatment 0.006, anchor 0.004, control 0.004
+    served: treatment=kvpress:SnapKVPress@0.5, control=hf:bfloat16
+  => FAILS: 1 inferior, 0 unresolved (every in-band task must pass).
+
+== treatment: SnapKV-prequestion@0.9 ==
+  task                   anc         n  treat anchor control delta(t-a)     LCB     UCB    gap      band   verdict
+  vt_c2h4                control   500  0.343      -   0.678     -0.335  -0.360  -0.310  0.000   IN-BAND   INFERIOR
+    all-correct rate: treatment 0.006, anchor 0.096, control 0.096
+    runs: treatment R=3, anchor R=3, control R=3. Two-stage (item x run) bootstrap. Run-to-run SD of an item's score: treatment 0.001, anchor 0.004, control 0.004
+    served: treatment=kvpress:SnapKVPress@0.9, control=hf:bfloat16
+  => FAILS: 1 inferior, 0 unresolved (every in-band task must pass).
+

@@ -1,0 +1,88 @@
+{
+ "decodecert": "0.1.0",
+ "delta": 0.05,
+ "screen": false,
+ "rc": 1,
+ "treatments": {
+  "SnapKV-prequestion@0.5": [
+   {
+    "task": "vt_c2h4",
+    "n": 500,
+    "anchor": "control",
+    "acc_treat": 0.5602666666666668,
+    "acc_anc": 0.6784000000000001,
+    "acc_ctl": 0.6784000000000001,
+    "strict": {
+     "treat": 0.02,
+     "anc": 0.096,
+     "ctl": 0.096
+    },
+    "band": "IN-BAND",
+    "mean_d": -0.11813333333333334,
+    "lcb": -0.13842666666666698,
+    "ucb": -0.09800000000000002,
+    "lcb_ctl": -0.13842666666666698,
+    "mc": 0.0006666666666668153,
+    "gap": 0.0,
+    "inadmissible": false,
+    "verdict": "INFERIOR",
+    "runs": {
+     "treat": 3,
+     "anc": 3,
+     "ctl": 3
+    },
+    "spread": {
+     "treat": 0.005773502691896311,
+     "anc": 0.004387862045841219,
+     "ctl": 0.004387862045841219
+    },
+    "multi": true,
+    "served": {
+     "treatment": "kvpress:SnapKVPress@0.5",
+     "control": "hf:bfloat16"
+    },
+    "blocking": []
+   }
+  ],
+  "SnapKV-prequestion@0.9": [
+   {
+    "task": "vt_c2h4",
+    "n": 500,
+    "anchor": "control",
+    "acc_treat": 0.34306666666666674,
+    "acc_anc": 0.6784000000000001,
+    "acc_ctl": 0.6784000000000001,
+    "strict": {
+     "treat": 0.006,
+     "anc": 0.096,
+     "ctl": 0.096
+    },
+    "band": "IN-BAND",
+    "mean_d": -0.33533333333333337,
+    "lcb": -0.3601066666666669,
+    "ucb": -0.31042666666666696,
+    "lcb_ctl": -0.3601066666666669,
+    "mc": 0.0006666666666667043,
+    "gap": 0.0,
+    "inadmissible": false,
+    "verdict": "INFERIOR",
+    "runs": {
+     "treat": 3,
+     "anc": 3,
+     "ctl": 3
+    },
+    "spread": {
+     "treat": 0.0013856406460551393,
+     "anc": 0.004387862045841219,
+     "ctl": 0.004387862045841219
+    },
+    "multi": true,
+    "served": {
+     "treatment": "kvpress:SnapKVPress@0.9",
+     "control": "hf:bfloat16"
+    },
+    "blocking": []
+   }
+  ]
+ }
+}

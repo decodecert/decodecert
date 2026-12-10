@@ -1,0 +1,31 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "task": "vt_c2h4",
+ "n_prompts": 500,
+ "max_model_len": 30720,
+ "max_new_tokens": 30,
+ "tp": 1,
+ "device": "NVIDIA GH200 480GB",
+ "engine": "transformers",
+ "transformers_version": "5.2.0",
+ "torch_version": "2.11.0+cu128",
+ "dtype": "bfloat16",
+ "attn_implementation": "sdpa",
+ "answer_prefix_appended": true,
+ "decoding": "greedy, batch 1",
+ "deterministic_kernels_requested": false,
+ "kv_served": "kvpress:StreamingLLMPress@0.5",
+ "engaged_count": 28,
+ "ran_dense_count": 0,
+ "num_hidden_layers": 28,
+ "wall_s": 976.0,
+ "determinism": null,
+ "kvpress": {
+  "press": "StreamingLLMPress",
+  "compression_ratio": 0.5,
+  "version": "0.5.5",
+  "kv_kept_ratio_mean": 0.5,
+  "kv_kept_ratio_min": 0.5,
+  "kv_kept_ratio_max": 0.5
+ }
+}
