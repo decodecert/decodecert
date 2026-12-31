@@ -76,7 +76,7 @@ The input files, the rules, and what a verdict states are in [docs/PROTOCOL.md](
 | `docs/PROTOCOL.md` | the reference: the input files, every rule the judge applies, and what a verdict states |
 | `contrib/` | how to produce arms: a template producer for your own engine, the same template filled in for Hugging Face transformers models with or without kvpress, and a check that regenerated RULER prompts match a published arm |
 | `examples/` | two real campaigns, each with every arm's predictions (prompts hashed), its pre-registered plan and the judge's output |
-| `.github/workflows/` | tests on Python 3.9 to 3.13 with a re-judgment of the example campaign, and a tag-triggered release to PyPI by trusted publishing |
+| `.github/workflows/` | tests on Python 3.10 to 3.13 with a re-judgment of the example campaign, and a tag-triggered release to PyPI by trusted publishing |
 
 ## The procedure
 

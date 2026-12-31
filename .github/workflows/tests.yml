@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,12 +38,13 @@ jobs:
             --expect-layers 28 | tee /dev/stderr | grep -q "INFERIOR"; then echo "StreamingLLM judged INFERIOR as recorded"; else exit 1; fi
           # the compress-before-question campaign: both treatments recorded INFERIOR, the call must exit 1 for that reason
           P=examples/kvpress_qwen2.5-7b_vt_c2h4_30k_prequestion
+          rc=0  # the step runs under bash -e: capture the expected exit 1 instead of letting it end the step
           decodecert judge --no-anchor "transformers serves no fp8 KV cache; the bf16 control is the anchor" \
             --control $P/control/run1,$P/control/run2,$P/control/run3 \
             --treatment SnapKV-prequestion@0.5=$P/snapkv_preq_0.5/run1,$P/snapkv_preq_0.5/run2,$P/snapkv_preq_0.5/run3 \
             --treatment SnapKV-prequestion@0.9=$P/snapkv_preq_0.9/run1,$P/snapkv_preq_0.9/run2,$P/snapkv_preq_0.9/run3 \
             --tasks vt_c2h4 --arm-kv control=hf:bfloat16 --expect-layers 28 \
             --arm-kv treatment@SnapKV-prequestion@0.5=kvpress:SnapKVPress@0.5 \
-            --arm-kv treatment@SnapKV-prequestion@0.9=kvpress:SnapKVPress@0.9 > /tmp/preq.log; rc=$?
+            --arm-kv treatment@SnapKV-prequestion@0.9=kvpress:SnapKVPress@0.9 > /tmp/preq.log || rc=$?
           cat /tmp/preq.log; test $rc -eq 1 && test "$(grep -c '=> FAILS' /tmp/preq.log)" -eq 2 || exit 1
           openssl ts -verify -data $P/PLAN.md -in $P/PLAN.md.tsr -CAfile $P/tsa/freetsa_cacert.pem -untrusted $P/tsa/freetsa_tsa.crt
